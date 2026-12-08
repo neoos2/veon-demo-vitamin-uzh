@@ -1,0 +1,54 @@
+/* Hallmark · shape: field-hero + tab-console · genre: modern-minimal · theme: custom · job: book · idea: "Усе видно до запису: апарат, ціна, лікар і двері на Новака, 44" · vibe: "точно, світло, відкриті ціни, фірмовий зелений"
+ * paper: #F4F6F1 · accent: #67B346 · display: Geologica · body: Fixel Text · hero: типографський перший екран на полі #006833 з рядком цін · nav: light sticky bar · footer: light contacts · imagery: client photos · signature: діагностичний пульт з апаратом і ціною
+ * axes: light/geometric-sans/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, motion is restrained by concept (5 transform/opacity effects only) */
+/* Client design tokens, source: design/concept.md (veon-concept). All colors of the page live here. */
+:root {
+  /* colors */
+  --color-field: #006833;
+  --color-action: #67B346;
+  --color-price: #ED8B00;
+  --color-bg: #F4F6F1;
+  --color-recess: #E8EEE4;
+  --color-text: #14231A;
+  --color-muted: #5A6B60;
+  --color-on-field: #FAFEF6;
+  --color-on-field-soft: #D9EDCC;
+  --color-line: #C5D1C2;
+  --color-line-on-field: rgb(217 237 204 / 0.28);
+  --color-field-input: #7E8F83;
+  --color-hover-on-field: rgb(255 255 255 / 0.08);
+  --color-accent: var(--color-action);
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+  --fs-display: clamp(2.5rem, 1.39rem + 4.57vw, 5.5rem);
+  --fs-h2: clamp(1.875rem, 1.55rem + 1.33vw, 2.75rem);
+  --fs-h3: clamp(1.375rem, 1.26rem + 0.48vw, 1.6875rem);
+  --fs-lead: clamp(1.1875rem, 1.12rem + 0.28vw, 1.3125rem);
+  --fs-text: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-price-xl: clamp(4rem, 9vw, 8rem);
+  --fs-price-row: clamp(2rem, 1.5rem + 1.7vw, 3.25rem);
+
+  /* spacing 4 8 12 16 24 40 64 96 144 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+  --space: 20px;
+  --gap: 16px;
+  --container: 1320px;
+  --header-h: 64px;
+  --bar-h: 72px;
+  --section-y: 64px;
+
+  /* shape and motion */
+  --radius: 6px;
+  --radius-panel: 12px;
+  --radius-photo: 8px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --dur: 600ms;
+}
+@media (min-width: 768px) { :root { --space: 24px; --gap: 24px; --header-h: 72px; --section-y: 96px; } }
+@media (min-width: 1280px) { :root { --section-y: 144px; } }

@@ -1,0 +1,8 @@
+---
+// Client photo: AVIF is not produced here, WebP with srcset, explicit width/height (CLS 0).
+interface Props { base: string; widths: number[]; sizes: string; alt: string; w: number; h: number; eager?: boolean; class?: string; }
+const { base, widths, sizes, alt, w, h, eager = false, class: cls } = Astro.props;
+const srcset = widths.map((x) => `img/${base}-${x}.webp ${x}w`).join(", ");
+const src = `img/${base}-${widths[widths.length - 1]}.webp`;
+---
+<img class={cls} src={src} srcset={srcset} sizes={sizes} width={w} height={h} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={eager ? "high" : undefined} />

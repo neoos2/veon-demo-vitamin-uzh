@@ -1,0 +1,37 @@
+---
+import Photo from "./Photo.astro";
+import { tabs, phones } from "../data/home";
+---
+<div class="dx" data-tabs>
+  <div class="dx__list" role="tablist" aria-label="Види обстежень">
+    {tabs.map((t, i) => (
+      <button class="dx__tab" role="tab" type="button" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>{t.short}</button>
+    ))}
+  </div>
+  {tabs.map((t, i) => (
+    <div class="dx__panel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} data-panel={t.id}>
+      <div class="dx__media">
+        {t.photo ? (
+          <figure class="figure" data-rec="R-007">
+            <Photo base={t.photo.base} widths={[480, 800]} sizes="(min-width: 1024px) 600px, 90vw" alt={t.photo.alt} w={t.photo.w} h={t.photo.h} />
+            <figcaption>{t.photo.caption}</figcaption>
+          </figure>
+        ) : (
+          <div class="plate"><span class="plate__name">{t.plate}</span>{t.model && <span class="plate__model">{t.model}</span>}</div>
+        )}
+      </div>
+      <div class="dx__body">
+        <h3 class="dx__title">{t.name}{t.model && <span class="dx__model"> · {t.model}</span>}</h3>
+        <p class="dx__price"><span class="dx__from">від</span><span class="dx__num">{t.fromPrice}</span><span class="dx__cur">грн</span></p>
+        <p class="dx__note">{t.fromNote}</p>
+        <ul class="rows">
+          {t.rows.map((r) => (
+            <li class="rows__item"><span class="rows__name">{r.name}</span><span class="rows__price">{r.price}<small> грн</small></span></li>
+          ))}
+        </ul>
+        {t.includes && <p class="dx__includes">{t.includes}</p>}
+        <a class="btn" href={phones[0].href}><span>Записатися на {t.cta}</span><b>{phones[0].text}</b></a>
+      </div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,190 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import BottomBar from "../components/BottomBar.astro";
+import Diagnostics from "../components/Diagnostics.astro";
+import Photo from "../components/Photo.astro";
+import { phones, address, mapUrl, emails, socials, heroPrices, groups, visitPrices } from "../data/home";
+import "../styles/home.css";
+
+const title = "Медичний центр Вітамін в Ужгороді — МРТ, КТ, 23 напрями, ціни";
+const description = "Медичний центр на вул. Новака, 44 в Ужгороді: МРТ, КТ Toshiba Aquilion One, мамографія, ендоскопія, 55 лікарів. Ціни на сайті. Запис: 050 620 33 00.";
+const note = "Розділ у розробці";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: "Медичний центр Вітамін",
+  telephone: ["+380506203300", "+380676203300"],
+  email: "mail@vitamin.uz.ua",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Новака, 44", addressLocality: "Ужгород", addressRegion: "Закарпатська область", addressCountry: "UA" },
+  sameAs: socials.map((s) => s.href),
+  medicalSpecialty: ["Cardiovascular", "Dermatology", "Gynecologic", "Otolaryngologic", "Urologic", "Oncologic", "Gastroenterologic", "Pulmonary", "Rheumatologic", "Neurologic", "Pediatric", "Radiography"],
+};
+const fontCss = `
+@font-face{font-family:"Geologica";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/geologica-cyrillic-700-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Geologica";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/geologica-cyrillic-ext-700-normal.woff2") format("woff2");unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Geologica";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/geologica-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geologica";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/geologica-latin-ext-700-normal.woff2") format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Fixel Text";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/FixelText-Regular.woff2") format("woff2")}
+@font-face{font-family:"Fixel Text";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/FixelText-Bold.woff2") format("woff2")}`;
+---
+<Base lang="uk" title={title} description={description} mainRec="R-009,MA-R005,W-R001">
+  <Fragment slot="head">
+    <style is:inline set:html={fontCss}></style>
+    <link rel="preload" href="fonts/FixelText-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <script type="application/ld+json" data-rec="R-008,SE-R002,SE-R003" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+
+  <Section id="hero" rec="R-001" class="hero" label="Запис і ціни">
+    <div class="container hero__grid">
+      <h1 class="hero__h1" data-rec="R-001,R-008,SE-R001,GA-R006"><span class="line">МРТ, КТ і 55 лікарів</span> <span class="line">в Ужгороді,</span> <span class="line">на Новака, 44</span></h1>
+      <div class="hero__aside">
+        <p class="hero__lead">Медичний центр Вітамін: 23 напрями, від прийому терапевта до операцій</p>
+        <div class="hero__actions">
+          <a class="btn btn--on-field" href={phones[0].href}><span>Записатися</span><b>{phones[0].text}</b></a>
+          <p class="hero__second"><span class="hero__or">або</span> <a href={phones[1].href}>{phones[1].text}</a></p>
+        </div>
+        <p class="hero__addr" data-rec="R-006"><span>{address}</span> <a class="route" href={mapUrl} target="_blank" rel="noopener">Маршрут</a></p>
+      </div>
+      <div class="hero__prices" data-rec="R-001,R-004">
+        <ul class="pricerow">
+          {heroPrices.map((p) => (
+            <li>
+              <a class="pricerow__a" href="#diagnostyka" data-goto-tab={p.tab}>
+                <span class="pricerow__label">{p.label}</span>
+                <span class="pricerow__val">{p.from && <span class="pricerow__from">від</span>}<span class="pricerow__num">{p.value}</span><span class="pricerow__cur">грн</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="pricerow__src">За прайсом центру, грудень 2026</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="diagnostyka" rec="R-002" class="block dxsec" label="Діагностика">
+    <div class="container">
+      <div class="block__head">
+        <h2>Апарат і ціна — до запису</h2>
+        <p class="block__lead">Сім видів обстежень на місці. Назви апаратів і ціни — за прайсом центру.</p>
+      </div>
+      <Diagnostics />
+      <p class="dxsec__more"><FutureLink note={note}>Повний прайс: 16 розділів</FutureLink></p>
+    </div>
+  </Section>
+
+  <Section id="napryamy" rec="R-003" class="block napr" label="Напрями">
+    <div class="container napr__grid">
+      <div class="napr__intro">
+        <h2>23 напрями в одній будівлі</h2>
+        <p class="block__lead">Згруповано за тим, з чим ви приходите: операція, обстеження, прийом чи естетика.</p>
+        <figure class="figure napr__fig" data-rec="R-007">
+          <Photo base="uht" widths={[480, 800]} sizes="(min-width: 1024px) 380px, 90vw" alt="Кабінет ударно-хвильової терапії" w={800} h={533} />
+          <figcaption>Ударно-хвильова терапія</figcaption>
+        </figure>
+      </div>
+      <div class="napr__groups">
+        {groups.map((g) => (
+          <details class="grp" open data-grp>
+            <summary class="grp__sum"><h3>{g.title}</h3><span class="grp__count">{g.items.length}</span></summary>
+            <ul class={`grp__list ${g.items.length > 6 ? "grp__list--cols" : ""}`}>
+              {g.items.map((it) => (
+                <li><FutureLink note={note} class="dir">{it}<span class="dir__arrow" aria-hidden="true">→</span></FutureLink></li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section id="likari" rec="R-004" class="block lik" label="Лікарі і прийом">
+    <div class="container lik__grid">
+      <div class="lik__main">
+        <h2>55 лікарів. Ціна прийому — відкрита</h2>
+        <p class="block__lead">Серед лікарів центру — медичний директор, кандидати медичних наук, анестезіологи та дитячі спеціалісти.</p>
+        <h3 class="lik__h3">Первинний прийом, грн</h3>
+        <ul class="rows rows--visit">
+          {visitPrices.map((r) => (
+            <li class="rows__item"><span class="rows__name">{r.name}</span><span class="rows__price">{r.price}<small> грн</small></span></li>
+          ))}
+        </ul>
+        <p class="lik__links"><FutureLink note={note}>Усі лікарі</FutureLink><FutureLink note={note}>Відгуки</FutureLink></p>
+      </div>
+      <aside class="lik__side">
+        <div class="rating" data-rec="R-004,W-R007">
+          <p class="rating__num">5,0<span> з 5</span></p>
+          <p class="rating__txt">93 відгуки на сайті центру</p>
+        </div>
+        <figure class="figure" data-rec="R-007">
+          <Photo base="reception" widths={[480, 800]} sizes="(min-width: 1024px) 480px, 90vw" alt="Рецепція центру: біла стійка та зелена панель" w={800} h={533} />
+          <figcaption>Рецепція центру</figcaption>
+        </figure>
+      </aside>
+    </div>
+  </Section>
+
+  <Section id="tsentr" rec="R-006" class="block tsentr" label="Центр">
+    <div class="container">
+      <div class="block__head">
+        <h2>Новака, 44: вхід під вивіскою «Вітамін медичний центр»</h2>
+      </div>
+      <div data-reveal><figure class="figure figure--wide" data-rec="R-006,R-007">
+        <Photo base="facade" widths={[640, 960, 1440]} sizes="(min-width: 1320px) 1320px, 100vw" alt="Фасад будівлі на вул. Новака, 44 в Ужгороді, вхід під вивіскою «Вітамін медичний центр»" w={1440} h={960} />
+        <figcaption>Фасад на вул. Новака, 44: вхід до центру — під зеленою вивіскою «Вітамін медичний центр»</figcaption>
+      </figure></div>
+      <div class="tsentr__row">
+        <div data-reveal style="--reveal-delay:80ms"><figure class="figure" data-rec="R-007">
+          <Photo base="reception2" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 90vw" alt="Зона рецепції з мохом на стіні" w={800} h={533} />
+          <figcaption>Рецепція</figcaption>
+        </figure></div>
+        <div data-reveal style="--reveal-delay:160ms"><figure class="figure" data-rec="R-007">
+          <Photo base="gyn" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 90vw" alt="Гінекологічний кабінет" w={800} h={533} />
+          <figcaption>Гінекологічний кабінет</figcaption>
+        </figure></div>
+      </div>
+      <div class="tsentr__where" data-rec="R-006">
+        <p class="tsentr__addr">{address}</p>
+        <a class="btn btn--ghost" href={mapUrl} target="_blank" rel="noopener">Маршрут на карті</a>
+        <p class="tsentr__hours">Графік роботи уточнюйте за телефоном</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="kontakty" rec="R-005" class="kont" label="Контакти і запис">
+    <div class="container kont__grid">
+      <div>
+        <h2>Запис — телефоном</h2>
+        <p class="block__lead kont__lead">Онлайн-запису поки немає: на запис відповідають адміністратори за двома номерами.</p>
+      </div>
+      <div class="kont__phones">
+        <a class="kont__phone" href={phones[0].href}>{phones[0].text}</a>
+        <span class="kont__sep" aria-hidden="true">/</span>
+        <a class="kont__phone" href={phones[1].href}>{phones[1].text}</a>
+      </div>
+      <dl class="kont__meta">
+        <div><dt>Адреса</dt><dd>{address} · <a href={mapUrl} target="_blank" rel="noopener">Маршрут</a></dd></div>
+        <div><dt>Пошта</dt><dd>{emails.map((e, i) => (<Fragment>{i > 0 && <span aria-hidden="true"> · </span>}<a href={e.href}>{e.text}</a>{e.note && ` (${e.note})`}</Fragment>))}</dd></div>
+        <div data-rec="S-R005"><dt>Соцмережі</dt><dd>{socials.map((s, i) => (<Fragment>{i > 0 && <span aria-hidden="true"> · </span>}<a href={s.href} target="_blank" rel="noopener">{s.text}</a></Fragment>))}</dd></div>
+      </dl>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="foot">
+    <div class="container foot__grid">
+      <div class="foot__brand">
+        <a href="#top" aria-label="На початок сторінки"><img src="logo.svg" width="112" height="44" alt="Вітамін, медичний центр" loading="lazy" /></a>
+        <p>{address}</p>
+      </div>
+      <p class="foot__col">Тел.: <a href={phones[0].href}>{phones[0].text}</a><span aria-hidden="true"> / </span><a href={phones[1].href}>{phones[1].text}</a><br /><a href={emails[0].href}>{emails[0].text}</a></p>
+      <p class="foot__col foot__lang"><span class="lang__on" aria-current="true">UA</span> <FutureLink note={note} class="fl-end">EN</FutureLink> <FutureLink note={note} class="fl-end">HU</FutureLink> <FutureLink note={note} class="fl-end">SK</FutureLink></p>
+      <p class="foot__col"><FutureLink note={note}>Новини</FutureLink><span aria-hidden="true"> · </span><FutureLink note={note}>Політика конфіденційності</FutureLink></p>
+    </div>
+    <BottomBar />
+  </footer>
+  <script>import "../scripts/home";</script>
+</Base>

@@ -1,0 +1,45 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { nav, phones } from "../data/home";
+const note = "Розділ у розробці";
+---
+<header class="site-header" data-rec="R-005">
+  <div class="container site-header__row">
+    <a class="logo" href="#top" aria-label="Медичний центр Вітамін: на початок сторінки">
+      <img src="logo.svg" width="112" height="44" alt="Вітамін, медичний центр" />
+    </a>
+    <nav class="nav" aria-label="Основна навігація">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.text}</a></li>)}
+        <li><FutureLink note={note} class="nav__future">Ціни</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="lang" aria-label="Мова сайту" role="group">
+      <span class="lang__on" aria-current="true">UA</span>
+      <FutureLink note={note} class="fl-end">EN</FutureLink>
+      <FutureLink note={note} class="fl-end">HU</FutureLink>
+      <FutureLink note={note} class="fl-end">SK</FutureLink>
+    </div>
+    <div class="head-phones">
+      <a class="head-phones__a" href={phones[0].href}>{phones[0].text}</a>
+      <span class="head-phones__sep" aria-hidden="true">/</span>
+      <a class="head-phones__a head-phones__a--2" href={phones[1].href}>{phones[1].text}</a>
+    </div>
+    <details class="burger">
+      <summary aria-label="Меню"><span class="burger__icon" aria-hidden="true"></span><span class="burger__text">Меню</span></summary>
+      <div class="burger__panel">
+        <ul>
+          {nav.map((n) => <li><a href={n.href} data-close-menu>{n.text}</a></li>)}
+          <li><FutureLink note={note}>Ціни</FutureLink></li>
+        </ul>
+        <p class="burger__phones">
+          <a href={phones[0].href}>{phones[0].text}</a><span aria-hidden="true"> / </span><a href={phones[1].href}>{phones[1].text}</a>
+        </p>
+        <p class="burger__lang">
+          <span class="lang__on" aria-current="true">UA</span>
+          <FutureLink note={note}>EN</FutureLink><FutureLink note={note}>HU</FutureLink><FutureLink note={note}>SK</FutureLink>
+        </p>
+      </div>
+    </details>
+  </div>
+</header>
